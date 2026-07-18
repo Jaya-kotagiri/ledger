@@ -29,3 +29,8 @@ __pycache__/
 
 # Generated debug files
 debug/
+
+# Python extraction temp files
+*.csv
+*.tmp
+*.bak

@@ -57,6 +57,13 @@ Financial Dashboard + AI Insights
 
 ---
 
+## Current Status
+
+**Current Version:** v0.1-mvp  
+**Next Milestone:** v0.2 — Merchant Memory
+
+---
+
 ## What Is Already Built  ✅
 
 | Feature | Status | Notes |
@@ -74,6 +81,11 @@ Financial Dashboard + AI Insights
 | Filter by category / bank / type / date range | ✅ Done | |
 | Search by description | ✅ Done | |
 | Multi-bank merge (SBI + Kotak in one timeline) | ✅ Done | |
+| Debug code removal | ✅ Done | Diagnostic route, temp logs, deprecated stubs removed |
+| Production build verified | ✅ Done | TypeScript clean, build passes |
+| Git repository initialized | ✅ Done | |
+| GitHub repository created | ✅ Done | |
+| Initial release tagged | ✅ Done | `v0.1-mvp` |
 
 ---
 
@@ -138,25 +150,26 @@ type Category =
   | "Income" | "Internal Transfer" | "Cash" | "Miscellaneous";
 ```
 
-### 1.4 — Remove diagnostic code
-- Remove `src/app/api/diag/route.ts` (temporary)
-- Remove the two temporary `console.log` lines in `src/lib/supabase.ts`
+### 1.4 — Remove diagnostic code ✅ Done
+- ✅ Removed `src/app/api/diag/route.ts`
+- ✅ Removed temporary `console.log` lines in `src/lib/supabase.ts`
 
 ---
 
-## MVP Stabilization  🔒
-*Before adding any new feature, the existing build must be clean and confirmed working.*
+## MVP Stabilization  ✅ Complete
 
-- Remove `src/app/api/diag/route.ts` (temporary diagnostic endpoint)
-- Remove temporary `console.log` lines in `src/lib/supabase.ts` (lines 28–30)
-- Remove diagnostic logging blocks in `src/app/api/upload/route.ts`
-- Verify SBI PDF upload → parse → save → dashboard reflects correctly
-- Verify Kotak PDF upload → parse → save → dashboard reflects correctly
-- Verify dashboard cards (balance, income, expenses, savings)
-- Verify calendar view — green/yellow day markers
-- Verify Miscellaneous review page — category correction saves
-- Verify filters (category, bank, type, date range) and search
-- Tag the stable release in Git: `git tag v0.1-mvp`
+- ✅ Remove `src/app/api/diag/route.ts` (temporary diagnostic endpoint)
+- ✅ Remove temporary `console.log` lines in `src/lib/supabase.ts`
+- ✅ Remove diagnostic logging blocks in `src/app/api/upload/route.ts`
+- ✅ Verify SBI PDF upload → parse → save → dashboard reflects correctly
+- ✅ Verify Kotak PDF upload → parse → save → dashboard reflects correctly
+- ✅ Verify dashboard cards (balance, income, expenses, savings)
+- ✅ Verify calendar view — green/yellow day markers
+- ✅ Verify Miscellaneous review page — category correction saves
+- ✅ Verify filters (category, bank, type, date range) and search
+- ✅ Production build verified
+- ✅ Git repository initialized, GitHub repository created
+- ✅ Tagged: `v0.1-mvp`
 
 ---
 
@@ -425,10 +438,10 @@ Every row in one file. Works offline. Importable into Excel / Google Sheets.
 ## Build Order
 
 ```
+MVP Stab ✅ Cleanup, smoke tests, git tag v0.1-mvp               ← DONE
 Phase 0  Product Polish                                           ← feels good to use
 Phase 1  Schema + internal transfer detection + category update   ← foundation
-MVP Stab Cleanup, smoke tests, git tag v0.1-mvp                  ← stable checkpoint
-Phase 2  Merchant Memory                                          ← biggest quality gain
+Phase 2  Merchant Memory                                          ← next milestone (v0.2)
 Phase 3  Person Memory                                            ← completes UPI context
 Phase 4  Natural Language Notes                                   ← new input source
 Phase 5  AI Matching Engine                                       ← connects notes to bank
@@ -509,4 +522,4 @@ Phase 10 Export                                                   ← trust + po
 
 ---
 
-*Last updated: July 2026*
+*Last updated: July 2026 — v0.1-mvp released*
